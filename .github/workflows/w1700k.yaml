@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
 
 env:
-  REMOTE_REPOSITORY: w1700k/installer-repo
-  REMOTE_BRANCH: w1700k
+  REMOTE_REPOSITORY: OpenWRT-fanboy/OpenW1700k
+  REMOTE_BRANCH: ubi2
   TARGET_SUBTARGET: airoha/an7581
   INNER_CONFIG: configs/w1700k.config
   OUTER_CONFIG: configs/minimal.config
@@ -17,7 +17,7 @@ env:
 jobs:
   check_commits:
     name: Check Commits
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     outputs:
       latest_commit_sha: ${{ steps.get_sha.outputs.latest_commit_sha }}
     steps:
